@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz - Perguntas</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="quiz__title">Quiz</header>
+    <!-- Quiz -->
+    <main class="quiz__container">
+      <section class="quiz__box">
+        <!-- Timer -->
+        <span class="quiz__timer">00:27</span>
+        <!-- Question -->
+        <p class="quiz__question">
+          Qual das alternativas abaixo representa uma linguagem de programação
+          focada principalmente em desenvolvimento web no lado do cliente
+          (Frontend)?
+        </p>
+        <!-- Progress bar -->
+        <div class="quiz__progress-bar"></div>
+        <!-- Answer -->
+        <div class="quiz__options">
+          <p class="quiz__answer">A&#41; Python</p>
+          <p class="quiz__answer">A&#41; JavaScript</p>
+          <p class="quiz__answer">A&#41; C++</p>
+          <p class="quiz__answer">A&#41; SQL</p>
+        </div>
+      </section>
+
+      <!-- Final screen -->
+      <div class="quiz__results is-hidden">
+        <div class="quiz__points">
+          <p class="quiz__correct-answer">Acertos: 8</p>
+          <p class="quiz__wrong-answer">Erros: 2</p>
+        </div>
+        <p class="quiz__message quiz__message--excellent is-hidden">
+          Parabéns você está indo muito bem, continue assim!
+          <span class="quiz__percentage">80%😁</span>
+        </p>
+        <p class="quiz__message quiz__message--good is-hidden">
+          Não desanime, você está quase chegando lá
+          <span class="quiz__percentage">50 a 79%🙂</span>
+        </p>
+        <p class="quiz__message quiz__message--bad is-hidden">
+          Eita, não foi dessa vez! Volte e reveja conceitos.
+          <span class="quiz__percentage">0 a 49%😞</span>
+        </p>
+      </div>
+    </main>
+
+    <footer class="quiz__footer">
+      <p>&copy; Desenvolvido por Ricardo Zampolo Bertolucci Cruz - 2026</p>
+    </footer>
+
+    <script src="js/quiz.js"></script>
+  </body>
+</html>
