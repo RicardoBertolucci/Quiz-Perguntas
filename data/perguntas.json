@@ -1,0 +1,92 @@
+[
+  {
+    "question": "Qual é a principal diferença entre INNER JOIN e LEFT JOIN em um banco de dados relacional?",
+    "answers": [
+      "Não há diferença, são sinônimos em SQL",
+      "INNER JOIN retorna apenas as linhas com correspondência em ambas as tabelas; LEFT JOIN retorna todas as linhas da tabela da esquerda, com NULL onde não há correspondência",
+      "INNER JOIN retorna todas as linhas de ambas as tabelas, mesmo sem correspondência; LEFT JOIN retorna apenas as que têm correspondência",
+      "INNER JOIN funciona apenas em bancos não-relacionais"
+    ],
+    "correctAnswer": "1"
+  },
+  {
+    "question": "Qual é o principal objetivo da normalização em um banco de dados relacional?",
+    "answers": [
+      "Aumentar a velocidade de leitura duplicando dados em várias tabelas",
+      "Eliminar a necessidade de chaves primárias",
+      "Reduzir redundância de dados e evitar anomalias de atualização, organizando os dados em tabelas relacionadas",
+      "Converter tabelas relacionais em documentos JSON"
+    ],
+    "correctAnswer": "2"
+  },
+  {
+    "question": "Qual é a principal vantagem de criar um índice em uma coluna muito consultada de uma tabela?",
+    "answers": [
+      "Acelera buscas (SELECT) naquela coluna, ao custo de inserções/atualizações um pouco mais lentas",
+      "Torna qualquer escrita na tabela instantânea",
+      "Remove a necessidade de chave primária",
+      "Impede que a coluna aceite valores duplicados automaticamente"
+    ],
+    "correctAnswer": "0"
+  },
+  {
+    "question": "Em qual cenário um banco não-relacional (NoSQL) orientado a documentos costuma se encaixar melhor do que um relacional tradicional?",
+    "answers": [
+      "Quando é preciso garantir transações complexas com múltiplas tabelas fortemente relacionadas",
+      "Quando é obrigatório seguir um esquema (schema) rígido e imutável",
+      "Quando o principal requisito é normalização máxima dos dados",
+      "Quando os dados têm estrutura flexível/variável e a escala horizontal é prioridade"
+    ],
+    "correctAnswer": 3
+  },
+  {
+    "question": "Em APIs REST, o que significa dizer que uma operação é \"idempotente\"?",
+    "answers": [
+      "Ela só pode ser executada uma única vez em toda a aplicação",
+      "Executá-la uma ou várias vezes com os mesmos parâmetros produz o mesmo resultado final",
+      "Ela sempre retorna um código de erro se repetida",
+      "Ela precisa obrigatoriamente de autenticação"
+    ],
+    "correctAnswer": 1
+  },
+  {
+    "question": "Qual é o principal benefício de adicionar uma camada de cache entre a aplicação e o banco de dados?",
+    "answers": [
+      "Reduzir a carga no banco e a latência, servindo dados acessados com frequência a partir de um armazenamento mais rápido",
+      "Garantir que os dados nunca fiquem desatualizados",
+      "Substituir completamente a necessidade de um banco de dados",
+      "Aumentar a complexidade sem nenhum ganho de performance"
+    ],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Qual é a diferença entre escalar verticalmente e escalar horizontalmente um sistema?",
+    "answers": [
+      "Os dois termos significam a mesma coisa",
+      "Vertical só se aplica a bancos de dados, horizontal só a servidores web",
+      "Vertical adiciona mais servidores/instâncias; horizontal aumenta os recursos (CPU/RAM) de um único servidor",
+      "Vertical aumenta os recursos (CPU/RAM) de um único servidor; horizontal adiciona mais servidores/instâncias trabalhando em conjunto"
+    ],
+    "correctAnswer": 3
+  },
+  {
+    "question": "Qual é a complexidade de tempo, no pior caso, de um algoritmo com dois laços (loops) aninhados percorrendo o mesmo array de tamanho n?",
+    "answers": ["O(n)", "O(1)", "O(n²)", "O(log n)"],
+    "respostaCorreta": 2
+  },
+  {
+    "question": "Toda função recursiva bem escrita precisa obrigatoriamente ter o quê, para não entrar em loop infinito?",
+    "answers": [
+      "Um caso base (condição de parada) que interrompe as chamadas recursivas",
+      "Um laço for interno",
+      "Uma variável global",
+      "Um retorno do tipo void"
+    ],
+    "correctAnswer": 0
+  },
+  {
+    "question": "Qual estrutura de dados permite buscar um valor pela sua chave em tempo médio O(1), sendo a base de implementações como objetos em JavaScript ou dicionários em Python?",
+    "answers": ["Array", "Lista encadeada", "Tabela hash (hash map)", "Pilha"],
+    "correctAnswer": 2
+  }
+]
