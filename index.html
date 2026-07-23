@@ -3,38 +3,78 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>Quiz - Perguntas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:opsz,wght@14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <header class="quiz__title">Quiz</header>
+    <header class="quiz__header">
+      <div class="quiz__box-header">
+        <h1 class="quiz__title">Quiz</h1>
+      </div>
+    </header>
     <!-- Quiz -->
     <main class="quiz__container">
       <section class="quiz__box">
-        <!-- Timer -->
         <span class="quiz__timer">00:27</span>
-        <!-- Question -->
-        <p class="quiz__question">
-          Qual das alternativas abaixo representa uma linguagem de programação
-          focada principalmente em desenvolvimento web no lado do cliente
-          (Frontend)?
-        </p>
-        <!-- Progress bar -->
+        <h2 class="quiz__question-number"><span>1 </span>- Pergunta</h2>
+
+        <div class="quiz__box-question">
+          <p class="quiz__question">
+            Qual das alternativas abaixo representa uma linguagem de programação
+            focada principalmente em desenvolvimento web no lado do cliente
+            (Frontend)?
+          </p>
+        </div>
+
         <div class="quiz__progress-bar"></div>
-        <!-- Answer -->
+
         <div class="quiz__options">
-          <p class="quiz__answer">A&#41; Python</p>
-          <p class="quiz__answer">A&#41; JavaScript</p>
-          <p class="quiz__answer">A&#41; C++</p>
-          <p class="quiz__answer">A&#41; SQL</p>
+          <div class="quiz__box-option">
+            <span class="quiz__option">A:</span>
+            <p class="quiz__answer">Os dois termos significam a mesma coisa</p>
+          </div>
+          <div class="quiz__box-option">
+            <span class="quiz__option">B:</span>
+            <p class="quiz__answer">
+              Vertical só se aplica a bancos de dados, horizontal só a
+              servidores web
+            </p>
+          </div>
+          <div class="quiz__box-option">
+            <span class="quiz__option">C:</span>
+            <p class="quiz__answer">
+              Vertical adiciona mais servidores/instâncias; horizontal aumenta
+              os recursos (CPU/RAM) de um único servidor
+            </p>
+          </div>
+          <div class="quiz__box-option">
+            <span class="quiz__option">D:</span>
+            <p class="quiz__answer">
+              Vertical aumenta os recursos (CPU/RAM) de um único servidor;
+              horizontal adiciona mais servidores/instâncias trabalhando em
+              conjunto
+            </p>
+          </div>
         </div>
       </section>
 
       <!-- Final screen -->
       <div class="quiz__results is-hidden">
         <div class="quiz__points">
-          <p class="quiz__correct-answer">Acertos: 8</p>
-          <p class="quiz__wrong-answer">Erros: 2</p>
+          <p class="quiz__points-correct">
+            Acertos:
+            <span class="quiz__correct-answer">8</span>
+          </p>
+          <p class="quiz__points-wrong">
+            Erros:
+            <span class="quiz__wrong-answer">2</span>
+          </p>
         </div>
         <p class="quiz__message quiz__message--excellent is-hidden">
           Parabéns você está indo muito bem, continue assim!
@@ -48,11 +88,14 @@
           Eita, não foi dessa vez! Volte e reveja conceitos.
           <span class="quiz__percentage">0 a 49%😞</span>
         </p>
+        <button type="button" class="quiz__restart">Reiniciar</button>
       </div>
     </main>
 
     <footer class="quiz__footer">
-      <p>&copy; Desenvolvido por Ricardo Zampolo Bertolucci Cruz - 2026</p>
+      <p class="quiz__footer-paragraph">
+        &copy; Desenvolvido por Ricardo Zampolo Bertolucci Cruz - 2026
+      </p>
     </footer>
 
     <script src="js/quiz.js"></script>
