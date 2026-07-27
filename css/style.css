@@ -61,10 +61,35 @@ body {
   text-align: center;
 }
 
-/* ========== QUIZ ========== */
-.quiz__container {
+.quiz__start {
   height: calc(100vh - 160px);
   display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.quiz__button {
+  background-color: var(--yellow-color);
+  text-transform: uppercase;
+  width: 20%;
+  padding: 1rem 0;
+  border: none;
+  border-radius: 1rem;
+  cursor: pointer;
+  color: #000;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: .1rem;
+}
+
+.quiz__button:hover {
+  background-color: #d1bd9d;
+}
+
+/* ========== QUIZ ========== */
+.quiz__container {
+  display: flex;
+  height: calc(100vh - 160px);
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
