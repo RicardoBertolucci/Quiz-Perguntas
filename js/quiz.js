@@ -83,9 +83,9 @@ const loadElements = (atual, data) => {
     resultsCorrect.textContent = scoreCorrectAnswers;
     resultsWrong.textContent = scoreWrongAnswers;
 
-    if (resultsCorrect < 5) {
+    if (scoreCorrectAnswers < 5) {
       badMessage.classList.remove("is-hidden");
-    } else if (resultsCorrect > 5 && resultsCorrect < 8) {
+    } else if (scoreCorrectAnswers > 5 && scoreCorrectAnswers < 8) {
       goodMessage.classList.remove("is-hidden");
     } else {
       excellentMessage.classList.remove("is-hidden");
@@ -197,6 +197,15 @@ btnRestart.addEventListener("click", () => {
   atual = 0;
   scoreCorrectAnswers = 0;
   scoreWrongAnswers = 0;
+
+  if (!badMessage.classList.contains("is-hidden")) {
+    badMessage.classList.add("is-hidden");
+  } else if (!goodMessage.classList.contains("is-hidden")) {
+    goodMessage.classList.add("is-hidden");
+  } else {
+    excellentMessage.classList.add("is-hidden");
+  }
+
   results.classList.add("is-hidden");
   quizBox.classList.remove("is-hidden");
   loadingQuiz(data, atual);
