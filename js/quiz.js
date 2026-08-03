@@ -59,7 +59,7 @@ const formatStopwatch = (seconds) => {
 const startStopwatch = () => {
   clearInterval(interval);
 
-  seconds = 1;
+  seconds = 30;
 
   timer.textContent = formatStopwatch(seconds);
 
