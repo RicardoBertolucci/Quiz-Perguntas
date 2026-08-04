@@ -4,7 +4,7 @@ Quiz interativo de múltipla escolha sobre conceitos de tecnologia — banco de 
 
 Construído com **HTML, CSS e JavaScript puro** (sem frameworks ou bibliotecas), com as perguntas carregadas dinamicamente de um arquivo JSON externo via `fetch()`.
 
-🔗 **[Acessar o projeto](COLOQUE_AQUI_O_LINK_DO_DEPLOY)**
+🔗 **[Acessar o projeto](https://ricardobertolucci.github.io/Quiz-Perguntas/)**
 
 ![Tela do quiz](./assets/quiz.png)
 
@@ -118,4 +118,4 @@ Classes utilitárias como `.is-hidden` ficam fora da convenção `bloco__element
 
 **Ricardo Zampolo Bertolucci Cruz**
 
-[LinkedIn](COLOQUE_AQUI_O_LINK_DO_LINKEDIN) · [GitHub](https://github.com/RicardoBertolucci)
+[LinkedIn](https://www.linkedin.com/in/ricardo-bertolucci/) · [GitHub](https://github.com/RicardoBertolucci)
