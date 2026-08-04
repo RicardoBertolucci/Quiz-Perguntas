@@ -6,8 +6,8 @@ const timer = document.querySelector(".quiz__timer");
 const numberQuestion = document.querySelector(".quiz__question-number span");
 const question = document.querySelector(".quiz__question");
 const progressBar = document.querySelector(".quiz__progress-bar");
-const answers = document.querySelectorAll(".quiz__answer");
-const quizOptions = document.querySelector(".quiz__options");
+const alternatives = document.querySelectorAll(".quiz__answer");
+const quizBoxAnswer = document.querySelectorAll(".quiz__box-option");
 
 // Resultados
 const results = document.querySelector(".quiz__results");
@@ -25,6 +25,7 @@ let data;
 let seconds;
 let interval;
 let backgroundCard;
+let validAnswer;
 
 let scoreCorrectAnswers = 0;
 let scoreWrongAnswers = 0;
@@ -39,9 +40,18 @@ const showQuestion = (data, atual) => {
 };
 
 const showAlternatives = (data, atual) => {
-  for (let i = 0; i < data[atual].answers.length; i++) {
-    answers[i].textContent = data[atual].answers[i];
+  let arrAuxJson = [...data[atual].answers];
+
+  for (let i = arrAuxJson.length - 1; i >= 1; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    let aux = arrAuxJson[i];
+    arrAuxJson[i] = arrAuxJson[j];
+    arrAuxJson[j] = aux;
   }
+
+  arrAuxJson.forEach((value, index) => {
+    alternatives[index].textContent = value;
+  });
 };
 
 const updateBar = (atual) => {
@@ -69,7 +79,7 @@ const startStopwatch = () => {
     if (seconds === 0) {
       timer.classList.remove("quiz__timer--blink");
       clearInterval(interval);
-      wrongAnswer(Number(data[atual].correctAnswer));
+      wrongAnswer(data[atual].answers[data[atual].correctAnswer]);
     }
 
     if (seconds <= 5 && seconds > 0) {
@@ -82,13 +92,20 @@ const loadElements = (atual, data) => {
   if (atual === data.length) {
     resultsCorrect.textContent = scoreCorrectAnswers;
     resultsWrong.textContent = scoreWrongAnswers;
+    let percentage;
 
     if (scoreCorrectAnswers < 5) {
       badMessage.classList.remove("is-hidden");
-    } else if (scoreCorrectAnswers > 5 && scoreCorrectAnswers < 8) {
+      percentage = badMessage.querySelector(".quiz__percentage");
+      percentage.textContent = `${(scoreCorrectAnswers / data.length) * 100}% 😞`;
+    } else if (scoreCorrectAnswers >= 5 && scoreCorrectAnswers < 8) {
       goodMessage.classList.remove("is-hidden");
+      percentage = goodMessage.querySelector(".quiz__percentage");
+      percentage.textContent = `${(scoreCorrectAnswers / data.length) * 100}% 🙂`;
     } else {
       excellentMessage.classList.remove("is-hidden");
+      percentage = excellentMessage.querySelector(".quiz__percentage");
+      percentage.textContent = `${(scoreCorrectAnswers / data.length) * 100}% 😁`;
     }
 
     quizBox.classList.add("is-hidden");
@@ -111,6 +128,7 @@ const loadingQuiz = (data, atual) => {
 };
 
 const nextQuestion = (selected) => {
+  validAnswer = true;
   clearInterval(interval);
   clearInterval(timeSkip);
   timeLoading = 2;
@@ -123,21 +141,23 @@ const nextQuestion = (selected) => {
       clearInterval(timeSkip);
       selected.style.background = "";
       atual++;
+      validAnswer = false;
       loadElements(atual, data);
     }
   }, 1000);
 };
 
-const wrongAnswer = (indexCorrectAnswer) => {
+const wrongAnswer = (textCorrectAnswer) => {
+  validAnswer = true;
   clearInterval(interval);
   clearInterval(timeSkip);
   timeLoading = 2;
 
   scoreWrongAnswers++;
 
-  answers.forEach((obj, index) => {
+  alternatives.forEach((obj) => {
     backgroundCard = obj.closest(".quiz__box-option");
-    index === indexCorrectAnswer
+    obj.textContent === textCorrectAnswer
       ? (backgroundCard.style.background = "#9ed69e")
       : (backgroundCard.style.background = "#e4abab");
   });
@@ -147,11 +167,12 @@ const wrongAnswer = (indexCorrectAnswer) => {
     if (timeLoading === 0) {
       clearInterval(timeSkip);
 
-      answers.forEach((obj, index) => {
+      alternatives.forEach((obj) => {
         backgroundCard = obj.closest(".quiz__box-option");
         backgroundCard.style.background = "";
       });
 
+      validAnswer = false;
       atual++;
       loadElements(atual, data);
     }
@@ -172,25 +193,21 @@ btnStart.addEventListener("click", async () => {
   }
 });
 
-quizOptions.addEventListener("click", (e) => {
-  const value = e.target;
-  const answer = value.closest(".quiz__box-option");
-
-  if (seconds !== 0) {
-    const arr = Array.from(answers);
-
-    if (data[atual].correctAnswer) {
-      for (let i = 0; i < data[atual].answers.length; i++) {
-        if (answer.lastElementChild.textContent === arr[i].textContent) {
-          if (i === Number(data[atual].correctAnswer)) {
-            nextQuestion(answer);
-          } else {
-            wrongAnswer(Number(data[atual].correctAnswer));
-          }
-        }
-      }
+quizBoxAnswer.forEach((box) => {
+  box.addEventListener("click", () => {
+    if (validAnswer === true) {
+      return;
     }
-  }
+
+    if (
+      box.lastElementChild.textContent ===
+      data[atual].answers[data[atual].correctAnswer]
+    ) {
+      nextQuestion(box);
+    } else {
+      wrongAnswer(data[atual].answers[data[atual].correctAnswer]);
+    }
+  });
 });
 
 btnRestart.addEventListener("click", () => {
