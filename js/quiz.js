@@ -183,7 +183,7 @@ btnStart.addEventListener("click", async () => {
   btnStart.disabled = true;
 
   try {
-    const response = await fetch("../data/perguntas.json");
+    const response = await fetch("data/perguntas.json");
     data = await response.json();
     loadingQuiz(data, atual);
   } catch (error) {
