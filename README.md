@@ -6,7 +6,6 @@ Construído com **HTML, CSS e JavaScript puro** (sem frameworks ou bibliotecas),
 
 🔗 **[Acessar o projeto](COLOQUE_AQUI_O_LINK_DO_DEPLOY)**
 
-<!-- Substitua pelo caminho do print da tela do quiz -->
 ![Tela do quiz](./assets/quiz.png)
 
 ---
@@ -47,6 +46,8 @@ quiz/
 │   └── quiz.js
 ├── data/
 │   └── perguntas.json
+├── assets/
+│   └── quiz.png
 └── README.md
 ```
 
